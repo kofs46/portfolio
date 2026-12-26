@@ -129,6 +129,17 @@ window.World = function (canvas, onReady) {
     const m = new T.Mesh(new T.PlaneGeometry(.525, .336), new T.MeshBasicMaterial({ map: t, toneMapped: false })); m.position.set(0, .187, .0085); lid.add(m); }
   [['#0a4fd0', '#fff'], ['#141a26', '#fff'], ['#e2562f', '#fff']].forEach(([b, f], i) => { const g = new T.Group(); g.position.set(.43 + i * .045, DY + .003 + i * .0035, -1.17 - i * .012); g.rotation.y = .34 - i * .34; S.add(g); add(rb(.168, .0035, .112, .0015), mat(b, .35), 0, 0, 0, g); label(.16, .104, 640, (c, w, h) => { c.fillStyle = b; c.fillRect(0, 0, w, h); c.fillStyle = f; c.font = '800 66px ' + F; c.fillText('CardCraft', 40, h - 100); c.font = '600 40px ' + F; c.fillText('Studio BD', 42, h - 44); c.strokeStyle = f; c.lineWidth = 9; c.lineCap = 'round'; for (let k = 1; k < 4; k++) { c.beginPath(); c.arc(w - 130, 90, 22 * k, -.8, .8); c.stroke(); } }, 0, .0024, 0, g, { roughness: .35 }).rotation.x = -Math.PI / 2; });
 
+  // Book: From Source To Machine
+  { const g = new T.Group(); g.position.set(.88, DY + .152, -1.46); g.rotation.set(-.13, -.12, 0); S.add(g);
+    const dark = mat('#05080d', .45); add(rb(.21, .3, .006, .002), dark, 0, 0, .021, g); add(rb(.21, .3, .006, .002), dark, 0, 0, -.021, g); add(rb(.007, .3, .046, .002), dark, -.103, 0, 0, g); add(rb(.198, .288, .036, .002), paper, .001, 0, 0, g);
+    label(.206, .296, 720, (c, w, h) => { c.fillStyle = '#04070b'; c.fillRect(0, 0, w, h); c.save(); c.rotate(-.7); for (let i = 0; i < 46; i++) { c.fillStyle = ['#0a7f9e', '#12b4d8', '#075a72'][i % 3]; c.globalAlpha = .28 + rnd() * .5; c.fillRect(-420 + rnd() * 560, 60 + rnd() * 330, 60 + rnd() * 150, 24); } c.restore(); c.globalAlpha = 1; c.fillStyle = '#19c3e6'; c.textAlign = 'center'; c.font = '800 88px ' + F; c.fillText('From Source', w / 2, h * .53); c.fillText('To Machine', w / 2, h * .53 + 94); c.font = '600 36px ' + F; c.fillText('The Art of Compiler Design', w / 2, h * .53 + 168); c.fillText('Team CodeX', w / 2, h * .92); }, 0, 0, .0246, g, { roughness: .4 });
+    add(rb(.12, .05, .1, .006), oakD, .88, DY + .025, -1.56); }
+  // KofsLedger on a tablet, and the mosque animation as a framed picture
+  { const g = new T.Group(); g.position.set(-.44, DY + .006, -1.12); g.rotation.y = .2; S.add(g); add(rb(.2, .01, .27, .004), ink, 0, 0, 0, g);
+    label(.184, .252, 520, (c, w, h) => { c.fillStyle = '#0d1424'; c.fillRect(0, 0, w, h); c.strokeStyle = '#19c3e6'; c.lineWidth = 26; c.beginPath(); c.moveTo(w / 2 + 44, h * .2); c.lineTo(w / 2 - 40, h * .3); c.lineTo(w / 2 + 44, h * .4); c.stroke(); c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = '800 72px ' + F; c.fillText('KOFS Ledger', w / 2, h * .58); c.font = '600 32px ' + F; c.fillStyle = '#aebccb'; c.fillText('Finance and projects', w / 2, h * .66); c.fillStyle = '#19c3e6'; c.fillRect(70, h * .76, w - 140, 74); }, 0, .0056, 0, g, { roughness: .3 }).rotation.x = -Math.PI / 2; }
+  add(rb(.62, .43, .03, .008), white, 1.2, 1.86, -1.975);
+  label(.56, .37, 840, (c, w, h) => { c.fillStyle = '#0d1a3c'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; for (let i = 0; i < 40; i++) c.fillRect(rnd() * w, rnd() * h * .5, 4, 4); c.fillStyle = '#ffe9a8'; c.beginPath(); c.arc(w * .82, 95, 40, 0, 7); c.fill(); c.fillStyle = '#2f8a3c'; c.fillRect(0, h * .72, w, h); c.fillStyle = '#39425a'; c.fillRect(0, h * .85, w, h * .15); c.fillStyle = '#e8ddc2'; c.fillRect(w * .32, h * .48, w * .36, h * .26); for (const x of [.25, .71]) { c.fillStyle = '#e8ddc2'; c.fillRect(w * x, h * .3, w * .04, h * .44); c.fillStyle = '#d9a63c'; c.beginPath(); c.arc(w * (x + .02), h * .3, w * .026, Math.PI, 0); c.fill(); } c.fillStyle = '#d9a63c'; c.beginPath(); c.arc(w / 2, h * .48, w * .12, Math.PI, 0); c.fill(); c.fillStyle = '#ffd873'; for (const x of [.38, .47, .56]) { c.beginPath(); c.arc(w * (x + .03), h * .6, w * .03, Math.PI, 0); c.fill(); c.fillRect(w * x, h * .6, w * .06, h * .14); } c.fillStyle = '#e2562f'; c.fillRect(w * .1, h * .87, 110, 36); }, 1.2, 1.86, -1.955, S);
+
   // Desk lamp
   { const l = new T.Group(); l.position.set(-.52, DY, -1.66); S.add(l); add(cyl(.085, .095, .02), coral, 0, .01, 0, l); const a = add(cyl(.009, .009, .4, 12), brass, .05, .2, 0, l); a.rotation.z = -.26; const b = add(cyl(.009, .009, .3, 12), brass, .02, .46, .05, l); b.rotation.set(.5, 0, .9); const h = add(new T.CylinderGeometry(.035, .1, .13, 32, 1, true), mat('#e2562f', .5, { side: T.DoubleSide }), -.1, .53, .12, l); h.rotation.set(.25, 0, -.2); add(new T.SphereGeometry(.034, 16, 12), glow('#ffe3a8', 1.5), -.105, .5, .127, l, false); const p = new T.PointLight(col('#ffca80'), 1.3, 1.5, 2); p.position.set(-.11, .43, .16); l.add(p); }
 
@@ -158,7 +169,7 @@ window.World = function (canvas, onReady) {
     [V(9, 13, 66), V(0, -2.5, 10), -.17], [V(1.4, 2.6, 14.5), V(0, 1.5, 0), -.22],
     [V(.1, 1.72, 3.15), V(0, 1.28, -2), 0],
     [V(TX + .02, 2.1, -.38), V(TX, DY, TZ + .03), .2], [V(1.28, 1.42, -.32), V(1.4, .9, -1.42), .2],
-    [V(.42, 1.38, -.36), V(.2, .9, -1.4), .2], [V(SX + .45, 1.36, 1.25), V(SX, 1.12, -1.7), .2],
+    [V(.84, 1.18, -.66), V(.88, .93, -1.46), .2], [V(.22, 1.52, -.16), V(.1, .86, -1.36), .19], [V(SX + .45, 1.36, 1.25), V(SX, 1.12, -1.7), .2],
     [V(2.12, 1.4, .2), V(2.64, .88, -.95), .2], [V(.15, 1.62, 2.35), V(0, 1.12, 4.6), .2]
   ].map(([p, l, o]) => { const q = new T.PerspectiveCamera(); q.position.copy(p); q.lookAt(l); return { p, l, o, q: q.quaternion.clone(), d: p.distanceTo(l) }; });
   let w = 1, h = 1, dirty = true;
@@ -178,12 +189,12 @@ window.World = function (canvas, onReady) {
       const o = a.o + (c.o - a.o) * t; C.fov = phone ? 56 : 42;
       C.setViewOffset(w, h, phone ? 0 : o * w, phone ? h * .17 * (k > 2 ? cl(k - 2) : 0) : -h * (.03 + .065 * cl(k - 2)), w, h);
       sort(b);
-      if (k < 2.2 || k > 7.2) { const P = cars.geometry.attributes.position; for (let j = 0; j < carN; j++) { const z = P.getZ(j) + (j % 2 ? -.09 : .07); P.setZ(j, z < 6 ? 128 : z > 128 ? 6 : z); } P.needsUpdate = true; }
-      cars.visible = k < 2.2 || k > 7.2; R.render(S, C); dirty = false;
+      if (k < 2.2 || k > 8.2) { const P = cars.geometry.attributes.position; for (let j = 0; j < carN; j++) { const z = P.getZ(j) + (j % 2 ? -.09 : .07); P.setZ(j, z < 6 ? 128 : z > 128 ? 6 : z); } P.needsUpdate = true; }
+      cars.visible = k < 2.2 || k > 8.2; R.render(S, C); dirty = false;
     },
     get dirty() { return dirty; },
     screen(v) { tmp.copy(v).project(C); return [(tmp.x + 1) / 2 * w, (1 - tmp.y) / 2 * h, tmp.z]; },
-    spots: { research: V(TX, DY + .2, TZ), dataset: V(1.42, DY + .45, -1.42), projects: V(.02, DY + .5, -1.5), skills: V(SX + .12, 1.62, -1.5), timeline: V(2.6, 1.22, -.95) }
+    spots: { research: V(TX, DY + .2, TZ), dataset: V(1.42, DY + .45, -1.42), book: V(.88, DY + .38, -1.46), projects: V(.02, DY + .5, -1.5), skills: V(SX + .12, 1.62, -1.5), timeline: V(2.6, 1.22, -.95) }
   };
   R.shadowMap.needsUpdate = true; onReady && onReady(api); return api;
 };
