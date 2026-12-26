@@ -25,7 +25,7 @@ header,main{position:relative}
 <canvas id="world" aria-hidden="true"></canvas><div class="shade"></div>
 
 <style>
-.top{position:fixed;z-index:5;top:14px;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 clamp(16px,3vw,40px)}.top>a{color:#fff;font-weight:800;text-decoration:none;font-size:19px}.top>a:last-child{justify-self:end;font-weight:600;font-size:15px;text-decoration:underline}
+.top{position:fixed;z-index:5;top:14px;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 clamp(16px,3vw,40px)}.top>a{color:#fff;font-weight:800;text-decoration:none;font-size:19px}
 nav{display:flex;background:#0b1a45;border:1px solid #ffffff40;border-radius:99px;padding:4px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:9px 14px;border-radius:99px;transition:background-color .3s,color .3s}nav a:hover{background:#ffffff26}nav a.on{background:#fff;color:#0a3fa8}
 .hero{height:250vh;height:250svh}.hero>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(92px,13vh,130px) clamp(16px,3vw,40px) clamp(28px,5vh,52px)}
 h1{font-size:clamp(50px,10.4vw,168px)}h1 span{display:block}.hero p{max-width:44ch;text-shadow:0 1px 3px #06102d,0 0 22px #06102d;font-size:21px;line-height:1.45}.foot0{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
@@ -33,7 +33,7 @@ h1{font-size:clamp(50px,10.4vw,168px)}h1 span{display:block}.hero p{max-width:44
 #tags a{position:fixed;z-index:3;left:0;top:0;background:#fff;color:#0e141b;font-weight:600;font-size:15px;text-decoration:none;padding:9px 15px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .4s,background-color .2s,color .2s;box-shadow:0 8px 24px #0005}#tags a:hover{background:var(--blue);color:#fff}#tags.on a{opacity:1;pointer-events:auto}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr) auto}.top nav{grid-column:1/-1;grid-row:2}.hero>div{padding-top:140px}#tags{display:none}}
 </style>
-<div class="top"><a href="#top">Omar</a><nav aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#dataset">Dataset</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#timeline">Education</a><a href="#contact">Contact</a></nav><a href="classic.html">Simple version</a></div>
+<div class="top"><a href="#top">Omar</a><nav aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#dataset">Dataset</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#timeline">Education</a><a href="#contact">Contact</a></nav></div>
 <div id="tags"><a href="#research">Research</a><a href="#dataset">Dataset</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#timeline">Education</a></div>
 <header class="hero" id="top"><div>
   <h1 aria-label="Khandaker Omar Fayes Shabbir"><span>Khandaker</span><span>Omar Fayes</span><span>Shabbir</span></h1>
@@ -60,7 +60,7 @@ input,textarea{width:100%;border:0;background:none;color:var(--ink);font:400 17p
 form{border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
 @media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}h2{top:118px}.card{margin:34vh 0 55vh;justify-self:center;width:100%;max-width:560px}#about .card{margin-top:70vh}}
 .flat #world,.flat #tags{display:none}.flat body{background:linear-gradient(#0a4fd0,#081539)}.flat .hero,.flat .sec{height:auto;min-height:0!important}.flat .hero>div{position:static}.flat .card,.flat #about .card{margin:40px 0}.flat h2{position:static}
-@media print{.top,.hero .go,#world,.shade,#tags,form{display:none!important}}
+@media print{.top,.hero .go,#world,.shade,#tags,form{display:none!important}html,body{background:#fff!important;color:#0e141b}h1,h2{color:#0e141b;text-shadow:none;position:static!important;opacity:1!important;font-size:30pt}.hero,.hero>div,.sec{height:auto!important;min-height:0!important;display:block!important;position:static!important;opacity:1!important;visibility:visible!important;padding:0!important}.hero p{text-shadow:none}h2{margin:8mm 0 3mm!important}.card,#about .card,#contact .card{margin:0!important;padding:0;box-shadow:none}.bar i{transform:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 <main>
 <section class="sec" id="about"><h2>My study</h2><div class="card"><p class="big">I find groups of patients with a similar quality of life, and I show clearly why each patient belongs to a group.</p><p>I completed my B.Sc. in Computer Science and Engineering at Daffodil International University in December 2026. I am looking for a master's programme in Germany.</p><div class="num"><div><b>400</b><span>patients surveyed in Dhaka</span></div><div><b>13</b><span>clustering models compared</span></div><div><b>1</b><span>dataset on Mendeley Data</span></div></div></div></section>
